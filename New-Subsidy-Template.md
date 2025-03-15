@@ -67,7 +67,6 @@ INSERT DATA {
 Decide who can CRUD the subsidy
 
 ```
-;
 
 INSERT DATA {
   GRAPH <http://mu.semte.ch/graphs/public> {
