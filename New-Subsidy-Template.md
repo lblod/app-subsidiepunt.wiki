@@ -43,7 +43,6 @@ INSERT DATA {
       mu:uuid "SUBSIDY-MAATREGEL";
       dct:title """SUBSIDY-MAATREGEL-NAME""";
       skos:prefLabel """SUBSIDY-MAATREGEL-NAME""";
-      <http://data.europa.eu/m8g/hasCriterion> <http://data.lblod.info/id/criterions/28fe1648-dd25-4772-b5e9-0eed4e8f4b90> <LOKALE-BESTUREN-CRITERION> ; # Add economische actoren criterion
       cpsv:follows <http://data.lblod.info/id/subsidy-procedural-steps/SUBSIDY-STEP> ;
       lblodSubsidie:heeftReeks <http://data.lblod.info/id/subsidy-measure-offer-series/SUBSIDY-REEKS> .
 
@@ -61,6 +60,21 @@ INSERT DATA {
       mu:uuid "SUBSIDY-REEKS-PERIODE";
       <http://data.europa.eu/m8g/startTime> "2024-04-14T22:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
       <http://data.europa.eu/m8g/endTime> "2024-05-31T21:59:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+  }
+}
+```
+
+Decide who can CRUD the subsidy
+
+```
+;
+
+INSERT DATA {
+  GRAPH <http://mu.semte.ch/graphs/public> {
+    <http://lblod.data.info/id/subsidy-measure-offers/SUBSIDY-MAATREGEL> <http://data.europa.eu/m8g/hasCriterion>
+      <http://data.lblod.info/id/criterions/28fe1648-dd25-4772-b5e9-0eed4e8f4b90>, # Economische Actoren
+      <http://data.lblod.info/id/criterions/8c32faa4-1167-4fee-932f-3d453e59b09a>, # Ocmw
+      <http://data.lblod.info/id/criterions/f5ea0615-0b0a-47db-a38c-6097ff80815d>. # Gemeente
   }
 }
 ```
