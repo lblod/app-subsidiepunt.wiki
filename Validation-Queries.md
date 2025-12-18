@@ -89,4 +89,18 @@ SELECT DISTINCT ?g ?s ?o {
     ?source  dct:source  ?s. 
   }
 }
+```
+
+```sparql
+# Find dangling forms (not connected to a consumption)
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT DISTINCT ?s {
+  GRAPH ?g {
+       ?s a <http://lblod.data.gift/vocabularies/subsidie/ApplicationForm>.
+  }
+
+FILTER NOT EXISTS {
+  ?source  dct:source  ?s. 
+}
+}
 ``
