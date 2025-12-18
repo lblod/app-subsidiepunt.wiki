@@ -76,3 +76,17 @@ WHERE {
 
 } LIMIT 100
 ```
+
+```sparql
+# Fin applicationforms without dct:source
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT DISTINCT ?g ?s ?o {
+  GRAPH ?g {
+    ?s a <http://lblod.data.gift/vocabularies/subsidie/ApplicationForm>.
+  }
+
+  FILTER NOT EXISTS {
+    ?source  dct:source  ?s. 
+  }
+}
+``
